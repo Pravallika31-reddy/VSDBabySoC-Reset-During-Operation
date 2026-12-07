@@ -1,117 +1,137 @@
 
-# VSDBabySoC – Reset Behaviour Analysis
+# VSDBabySoC – Reset During Operation
 
-## 1. Hand-Drawn Block Diagram / Pictorial Explanation
+## 1. Introduction
 
-The following hand-drawn diagram illustrates the VSDBabySoC reset testing setup and the signals observed during simulation.
+This project focuses on analyzing the reset behavior of VSDBabySoC during normal operation.
 
-**Hand-drawn diagram:**
+The objective is to apply reset at different time intervals and observe how the RVMYTH processor responds.
+
+Two experiments were performed:
+1. Three Clock Cycle Reset
+2. Half Clock Cycle Reset
+
+## 2. Task Description
+
+The given task is to apply reset while the VSDBabySoC is operating normally.
+
+The reset signal is applied for three clock cycles and then for half a clock cycle.
+
+The following signals are observed:
+- REF
+- CLK
+- reset
+- RV_TO_DAC[9:0]
+- OUT
+
+The simulation results are analyzed using GTKWave.
+
+## 3. Types of Reset
+
+### Synchronous Reset
+
+A synchronous reset is activated only at the active clock edge. The reset operation depends on the clock signal.
+
+### Asynchronous Reset
+
+An asynchronous reset is activated independently of the clock. It does not wait for the next clock edge.
+
+
+## 4. Handwritten Block Diagram and Pictorial Explanation
 
 <img width="482" height="682" alt="Hand-drawn block diagram" src="https://github.com/user-attachments/assets/7b696609-28b6-4eca-9eb8-7ebe4e85ecb6" />
 
-## 2. Hand-Drawn Solution – Predictions, Calculations and Step 4 Answers
+## 5. Tools Used
 
-Before performing the reset experiments, the expected behaviour of the VSDBabySoC was analysed manually.
+- Ubuntu / WSL2
+- Icarus Verilog
+- GTKWave
+- SandPiper SaaS
+- Git
+- GitHub
 
-The hand-written work covers the following:
+## 6. Verilog Source Code Analysis
 
-1. **Three-Cycle Reset Prediction:** Expected behaviour of `RV_TO_DAC` and `OUT` when reset is asserted for three clock cycles during normal operation.
+The following source files were analyzed:
 
-2. **Half-Cycle Reset Prediction:** Expected behaviour when a short reset pulse is applied between two clock edges.
+- rvmyth.tlv
+- rvmyth.v
+- rvmyth_gen.v
+- testbench.v
+- vsdbabysoc.v
 
-3. **Reset Pulse Duration Calculations:** Manual calculation of the reset pulse duration based on the clock period and the applied delay values.
-
-4. **Step 4 – Reset Behaviour Analysis:**
-   - Identification of RVMYTH reset as synchronous or asynchronous using the generated Verilog code.
-   - Analysis of the minimum reset pulse width required for reliable operation.
-   - Explanation of why a short reset pulse can be dangerous in real hardware.
-
-**Handwritten Predictions, Calculations and Analysis:**
-
-<img width="912" height="1279" alt="Handwritten solution" src="https://github.com/user-attachments/assets/22f2d5fa-ec8e-4662-b495-54cf6eab4849" />
-
-## 3. All Code Uploaded
-
-The following files are included for the implementation and verification.
-
-| File | Description |
-|---|---|
-| `testbench_3cycle.v` | Three-cycle reset testbench |
-| `testbench_halfcycle.v` | Half-cycle reset testbench |
-| `testbench.v` | Original testbench |
-| `rvmyth.tlv` | RVMYTH source file |
-| Other existing `.v` files | VSDBabySoC design files |
-
-The original RTL design was retained. Separate testbenches were created to investigate reset behaviour.
-
-## 4. Simulation Snapshots – Inputs and Outputs
-
-### A. Inputs – Commands and Testbench Stimulus
-
-**Original simulation and initial reset stimulus:**
+Important reset logic identified:
 
 ```verilog
-initial begin
-    reset = 0;
-    VREFL = 0.0;
-    VREFH = 3.3;
-    {REF, ENb_VCO} = 0;
-    VCO_IN = 1'b0;
+assign CPU_reset_a0 = reset;
+```
 
-    #20 reset = 1;
-    #100 reset = 0;
+The generated Verilog contains sequential reset stages updated using positive clock edges.
+
+```verilog
+always @(posedge clk)
+begin
+    CPU_reset_a1 <= CPU_reset_a0;
+    CPU_reset_a2 <= CPU_reset_a1;
+    CPU_reset_a3 <= CPU_reset_a2;
+    CPU_reset_a4 <= CPU_reset_a3;
 end
 ```
 
-**Three-cycle reset stimulus:**
-
-```verilog
-#39880 reset = 1;
-#75    reset = 0;
-```
-
-Reset pulse duration = 75 ns (3 clock cycles).
-
-**Half-cycle reset stimulus:**
-
-```verilog
-#39880 reset = 1;
-#12.5  reset = 0;
-```
-
-Reset pulse duration = 12.5 ns (half clock cycle).
-
-**Half-cycle testbench timing variant:**
-
-```verilog
-#39885 reset = 1;
-#12.5  reset = 0;
-```
-
-### B. Outputs – GTKWave Waveforms and Logs
-
-**1. Original Simulation – Reference Waveform**
+This demonstrates clock-edge-based reset staging in the generated design.
 
 <img width="1920" height="1080" alt="Original simulation waveform" src="https://github.com/user-attachments/assets/bfcd5447-2181-447f-89fa-83c4f4689575" />
 
-**2. Three-Cycle Reset – GTKWave Waveform**
+## 7. Experiment 1 – Three Clock Cycle Reset
+
+Clock period = 25 ns
+
+Reset pulse width = 75 ns
+
+Testbench stimulus:
+
+```verilog
+#39880 reset = 1;
+#75 reset = 0;
+```
+
+### Observation
+
+- Reset was applied during normal operation.
+- Reset remained HIGH for 75 ns.
+- Three positive clock edges occurred during the reset pulse.
+- RV_TO_DAC initially showed 101.
+- Later, RV_TO_DAC showed 1B3.
+
+### Simulation Waveform
 
 <img width="1920" height="1080" alt="Three-cycle reset waveform" src="https://github.com/user-attachments/assets/8c1cfde8-fcb0-4291-be04-7a2c6f8629c2" />
 
-**3. Half-Cycle Reset – GTKWave Waveform**
+## 8. Experiment 2 – Half Clock Cycle Reset
+
+Clock period = 25 ns
+
+Reset pulse width = 12.5 ns
+
+Testbench stimulus:
+
+```verilog
+#39880 reset = 1;
+#12.5 reset = 0;
+```
+
+### Observation
+
+- Reset was applied between clock edges.
+- Reset remained HIGH for 12.5 ns.
+- No positive clock edge occurred while reset was HIGH.
+- RV_TO_DAC remained at 101 in the observed interval.
+
+### Simulation Waveform
 
 <img width="1920" height="1080" alt="Half-cycle reset waveform" src="https://github.com/user-attachments/assets/d00b61b2-b9bb-4ad5-a803-86c38ca3362b" />
 
-### C. Waveform Analysis – Observed Behaviour
-
-The following observations were made from the GTKWave simulation results:
-
-- **Original Simulation:** RV_TO_DAC changes during normal execution, with corresponding changes observed at OUT.
-- **Three-Cycle Reset:** After reset is asserted during operation, RV_TO_DAC holds `101` and later changes to `1B3`. It does not become zero as predicted.
-- **Half-Cycle Reset:** The short reset pulse produces no immediate change in the observed output. RV_TO_DAC remains at `101`.
-- **Comparison:** The waveforms demonstrate the importance of reset pulse duration and alignment with the active clock edge.
-
-### D. Simulation Logs
+### 8.1. Simulation Logs
 
 **1. Original Simulation Log**
 
@@ -136,39 +156,55 @@ src/module/testbench_halfcycle.v:66: $finish called at 84999000 (1ps)
 
 All three simulations reached the `$finish` statement, and their corresponding VCD waveform files were generated for GTKWave analysis.
 
-## 5. Conclusion – Prediction vs Simulation
 
-### Prediction vs Actual Simulation
 
-| Experiment | Prediction | Actual Simulation |
+## 9. Prediction and Calculations
+
+Handwritten predictions, calculations and answers are provided below.
+
+<img width="912" height="1279" alt="Handwritten solution" src="https://github.com/user-attachments/assets/22f2d5fa-ec8e-4662-b495-54cf6eab4849" />
+
+## 10. Prediction vs Simulation
+
+| Experiment | Prediction | Simulation Observation |
 |---|---|---|
-| Three-cycle reset | RV_TO_DAC becomes zero | Held `101` and later changed to `1B3` |
-| Half-cycle reset | Expected some effect on output | RV_TO_DAC remained at `101` |
+| Three-cycle reset | Reset should be recognized at clock edges | RV_TO_DAC initially showed 101 and later 1B3 |
+| Half-cycle reset | Reset may not be sampled without an active clock edge | RV_TO_DAC remained at 101 in the observed interval |
 
-### Why Did the Results Differ?
+## 11. Why Prediction and Simulation Are Different
 
-**Three-Cycle Reset:**
+The prediction and simulation results may differ because:
 
-I predicted that RV_TO_DAC would become zero when reset was asserted for three clock cycles. However, the simulation showed that it held its previous value (`101`) and later changed to `1B3`.
+- Reset passes through internal sequential stages.
+- Reset propagation takes clock cycles.
+- The processor output does not necessarily change immediately.
+- Internal processor execution affects the observed output.
+- Simulation timing and clock-edge alignment are important.
 
-This indicates that the output does not necessarily clear immediately when reset is asserted. The internal reset stages and output update logic also affect the observed behaviour.
+## 12. Minimum Reset Pulse Width
 
-**Half-Cycle Reset:**
+Clock period = 25 ns.
 
-I predicted that the short reset pulse would affect the output. However, RV_TO_DAC remained at `101`.
+Three-cycle reset:
 
-The 12.5 ns reset pulse did not overlap a rising clock edge. Therefore, the synchronous reset logic did not sample the pulse, resulting in no immediate reset-related change in the observed output.
+75 ns = 3 × 25 ns
 
-### Final Observation
+Half-cycle reset:
 
-The generated Verilog code confirms that the reset signal is passed through clock-triggered stages using `posedge clk`. This indicates that the internal reset propagation in RVMYTH is synchronous.
+12.5 ns = 25 / 2 ns
 
-During the three-cycle reset experiment, reset was HIGH for 75 ns (three clock cycles). However, RV_TO_DAC did not become zero as predicted. It held its previous value (`101`) and later changed to `1B3`.
+These two experiments do not establish the exact minimum working reset pulse width. Additional pulse-width testing is required to determine it.
 
-During the half-cycle reset experiment, reset was HIGH for 12.5 ns. This pulse did not overlap a rising clock edge, so the synchronous reset logic did not sample it. As a result, RV_TO_DAC remained at `101`.
+## 13. Conclusion
 
-The difference between prediction and simulation demonstrates that reset behaviour depends not only on pulse duration but also on its alignment with the active clock edge and the internal reset implementation.
+In this project, I studied the reset behavior of VSDBabySoC during normal operation.
 
-The exact minimum working reset pulse width was not determined in these experiments. Further testing with different pulse widths and clock-edge alignment is required to establish it.
+I performed two experiments using Icarus Verilog and analyzed the waveforms using GTKWave.
 
-This experiment helped me understand synchronous reset behaviour, clock-edge dependency, and the importance of proper reset timing for reliable digital system operation.
+The three-cycle reset and half-cycle reset experiments helped me understand clock-edge dependency and internal reset propagation.
+
+I also analyzed the generated Verilog source code to understand the reset implementation.
+
+Finally, I compared the predicted and simulated results and understood the importance of reset timing and pulse width.
+
+
