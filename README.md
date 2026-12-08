@@ -13,18 +13,9 @@ Two experiments were performed:
 
 ## 2. Task Description
 
-The given task is to apply reset while the VSDBabySoC is operating normally.
+The objective of this task is to analyse the reset behaviour of the VSDBabySoC during normal operation. The reset signal is applied while the system is running, and its effect is observed on the REF, CLK, reset, RV_TO_DAC[9:0], and OUT signals using Icarus Verilog simulation and GTKWave.
 
-The reset signal is applied for three clock cycles and then for half a clock cycle.
-
-The following signals are observed:
-- REF
-- CLK
-- reset
-- RV_TO_DAC[9:0]
-- OUT
-
-The simulation results are analyzed using GTKWave.
+The task involves applying reset for three clock cycles and for a half-clock-cycle duration, comparing the waveform responses, understanding synchronous and asynchronous reset behaviour, and investigating the minimum reset pulse width required for reliable operation.
 
 ## 3. Types of Reset
 
@@ -40,6 +31,13 @@ An asynchronous reset is activated independently of the clock. It does not wait 
 ## 4. Handwritten Block Diagram and Pictorial Explanation
 
 <img width="482" height="682" alt="Hand-drawn block diagram" src="https://github.com/user-attachments/assets/7b696609-28b6-4eca-9eb8-7ebe4e85ecb6" />
+
+- Understand the interaction between the PLL, RISC-V CPU, and DAC.
+- Study how the clock and reset signals are supplied to the processor.
+- Trace instruction execution inside the RISC-V processor.
+- Understand how processor output data reaches the DAC through `RV_TO_DAC[9:0]`.
+- Observe how the DAC converts digital data into an analog output.
+- Understand the overall data flow between the SoC blocks.
 
 ## 5. Tools Used
 
@@ -206,5 +204,12 @@ The three-cycle reset and half-cycle reset experiments helped me understand cloc
 I also analyzed the generated Verilog source code to understand the reset implementation.
 
 Finally, I compared the predicted and simulated results and understood the importance of reset timing and pulse width.
+
+### Key Observations
+
+1. In the three-cycle experiment, reset remained HIGH for three positive clock edges. The `RV_TO_DAC` value changed from `101` to `1B3`.
+2. In the half-cycle experiment, reset remained HIGH for 12.5 ns without including a positive clock edge. The `RV_TO_DAC` value remained `101` during the observed interval.
+3. These experiments demonstrate how reset pulse duration and its timing relative to the clock affect the observed behaviour.
+4. The minimum reset pulse width is not determined by these two experiments alone. Further testing is required.
 
 
