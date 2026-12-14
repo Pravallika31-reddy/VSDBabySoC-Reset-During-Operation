@@ -104,6 +104,19 @@ This waveform serves as a reference for comparing the three-cycle and half-cycle
 
 ![Original simulation waveform](https://github.com/user-attachments/assets/bfcd5447-2181-447f-89fa-83c4f4689575)
 
+### Baseline vs Reset Simulation
+
+At approximately 40.053 µs, the baseline and three-cycle
+reset simulations both display 0x1B3.
+
+This value alone does not establish successful reset.
+
+In the three-cycle reset experiment, RV_TO_DAC subsequently
+transitions to 0x011, followed by 0x000 and the restarting
+ramp. The baseline continues normal execution.
+
+This difference confirms the effect of reset reassertion.
+
 ## 7. Experiment 1 – Three Clock Cycle Reset
 
 ### Objective
@@ -150,6 +163,15 @@ File: [testbench_3cycle.v](testbench_3cycle.v)
 The following hexadecimal sequence was observed at RV_TO_DAC[9:0].
 
 `1D1 → 1B3 → 011 → 000 → 001 → 003 → 006 → 00A → 00F`
+
+### Cursor-Based Verification
+
+| Time (µs) | RV_TO_DAC | Observation |
+|-----------|-----------|-------------|
+| Actual timestamp | 0x1B3 | Previous pipeline output |
+| Actual timestamp | 0x011 | Register x17 initialized |
+| Actual timestamp | 0x000 | Output returns to zero |
+| Actual timestamp | 0x001 | Ramp restarts |
 
 | RV_TO_DAC | Observation |
 |---|---|
