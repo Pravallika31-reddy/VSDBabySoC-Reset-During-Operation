@@ -192,14 +192,6 @@ and the >>5 output delay in the RVMYTH processor.
 The sequence 0x011 → 0x000 → 0x001 → 0x003 → 0x006
 confirms successful reset and processor recovery.
 
-| RV_TO_DAC | Observation |
-|---|---|
-| 0x1D1 | Normal processor operation |
-| 0x1B3 | Previous pipeline output |
-| 0x011 | Register x17 initialized to decimal 17 |
-| 0x000 | Output returns to zero |
-| 0x001 | Ramp restarts |
-| 0x003, 0x006, 0x00A | Normal execution continues |
 
 ### Result
 
