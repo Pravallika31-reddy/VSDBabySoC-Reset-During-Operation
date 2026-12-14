@@ -155,7 +155,8 @@ File: [testbench_3cycle.v](testbench_3cycle.v)
 
 ### Simulation Waveform
 
-<img width="1898" height="957" alt="threeee cycle 14" src="https://github.com/user-attachments/assets/41333ac0-61b3-4b04-9ea1-4f15edd0bba3" />
+<img width="1911" height="932" alt="image" src="https://github.com/user-attachments/assets/3e8f6172-59d6-4d79-971b-9cf76ed1cf42" />
+
 
 
 ### Simulation Observations
@@ -221,6 +222,7 @@ To verify whether the processor responds to a half-clock-cycle reset pulse appli
 
 File: [testbench_halfcycle.v](testbench_halfcycle.v)
 
+
 ```verilog
 #20 reset = 1;
 #100 reset = 0;
@@ -243,7 +245,7 @@ File: [testbench_halfcycle.v](testbench_halfcycle.v)
 
 ### Simulation Waveform
 
-<img width="1920" height="1080" alt="halfff cycle 14" src="https://github.com/user-attachments/assets/38491ff5-1a99-4a4f-a482-00c64810935e" />
+<img width="1897" height="953" alt="image" src="https://github.com/user-attachments/assets/e7889102-9424-41f0-91cd-84e8166be835" />
 
 ### Simulation Observations
 
