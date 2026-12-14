@@ -1,0 +1,80 @@
+
+Experiment: reset_39880_10ns
+Reset start: 40000.0 ns
+Reset end: 40010.0 ns
+Pulse width: 10.0 ns
+Clock rising edges: 0
+Edge timings: []
+Reset captured: False
+RV_TO_DAC: 1B3 -> 196 -> 17A -> 15F -> 145 -> 12C -> 114 -> 0FD -> 0E7
+-------------------------------------------------------
+
+Experiment: reset_39880_20ns
+Reset start: 40000.0 ns
+Reset end: 40020.0 ns
+Pulse width: 20.0 ns
+Clock rising edges: 1
+Edge timings: [40018.004]
+Reset captured: True
+RV_TO_DAC: 1B3 -> 011 -> 000 -> 001 -> 003 -> 006 -> 00A -> 00F -> 015
+-------------------------------------------------------
+
+Experiment: reset_39880_30ns
+Reset start: 40000.0 ns
+Reset end: 40030.0 ns
+Pulse width: 30.0 ns
+Clock rising edges: 1
+Edge timings: [40018.004]
+Reset captured: True
+RV_TO_DAC: 1B3 -> 011 -> 000 -> 001 -> 003 -> 006 -> 00A -> 00F -> 015
+-------------------------------------------------------
+
+Experiment: reset_39880_40ns
+Reset start: 40000.0 ns
+Reset end: 40040.0 ns
+Pulse width: 40.0 ns
+Clock rising edges: 1
+Edge timings: [40018.004]
+Reset captured: True
+RV_TO_DAC: 1B3 -> 011 -> 000 -> 001 -> 003 -> 006 -> 00A -> 00F -> 015
+-------------------------------------------------------
+
+Experiment: reset_39890_10ns
+Reset start: 40010.0 ns
+Reset end: 40020.0 ns
+Pulse width: 10.0 ns
+Clock rising edges: 1
+Edge timings: [40018.004]
+Reset captured: True
+RV_TO_DAC: 1B3 -> 011 -> 000 -> 001 -> 003 -> 006 -> 00A -> 00F -> 015
+-------------------------------------------------------
+
+Experiment: reset_39890_20ns
+Reset start: 40010.0 ns
+Reset end: 40030.0 ns
+Pulse width: 20.0 ns
+Clock rising edges: 1
+Edge timings: [40018.004]
+Reset captured: True
+RV_TO_DAC: 1B3 -> 011 -> 000 -> 001 -> 003 -> 006 -> 00A -> 00F -> 015
+-------------------------------------------------------
+
+Experiment: reset_39890_30ns
+Reset start: 40010.0 ns
+Reset end: 40040.0 ns
+Pulse width: 30.0 ns
+Clock rising edges: 1
+Edge timings: [40018.004]
+Reset captured: True
+RV_TO_DAC: 1B3 -> 011 -> 000 -> 001 -> 003 -> 006 -> 00A -> 00F -> 015
+-------------------------------------------------------
+
+Experiment: reset_39890_40ns
+Reset start: 40010.0 ns
+Reset end: 40050.0 ns
+Pulse width: 40.0 ns
+Clock rising edges: 1
+Edge timings: [40018.004]
+Reset captured: True
+RV_TO_DAC: 1B3 -> 011 -> 000 -> 001 -> 003 -> 006 -> 00A -> 00F -> 015
+-------------------------------------------------------

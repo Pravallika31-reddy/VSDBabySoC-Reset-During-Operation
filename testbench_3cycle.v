@@ -45,7 +45,7 @@ module vsdbabysoc_tb;
       #100 reset = 0;
 
       #39880 reset = 1;
-      #75 reset = 0;
+      #106.248 reset = 0;
      
    end
    
