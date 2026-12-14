@@ -166,12 +166,30 @@ The following hexadecimal sequence was observed at RV_TO_DAC[9:0].
 
 ### Cursor-Based Verification
 
-| Time (µs) | RV_TO_DAC | Observation |
-|-----------|-----------|-------------|
-| Actual timestamp | 0x1B3 | Previous pipeline output |
-| Actual timestamp | 0x011 | Register x17 initialized |
-| Actual timestamp | 0x000 | Output returns to zero |
-| Actual timestamp | 0x001 | Ramp restarts |
+The following timestamps were extracted from the corrected
+three-cycle reset VCD file with a simulation timescale of 1 ps.
+
+| Time (µs) | RV_TO_DAC[9:0] | Observation |
+|-----------|----------------|-------------|
+| 40.053420 | 0x1B3 | Previous pipeline output |
+| 40.195084 | 0x011 | Register x17 initialized to decimal 17 |
+| 40.407580 | 0x000 | Output returns to zero |
+| 40.620076 | 0x001 | Ramp restarts from zero |
+| 40.797156 | 0x003 | Normal execution continues |
+| 40.974236 | 0x006 | Ramp progression continues |
+
+The reset was asserted at 40.000000 µs and deasserted at
+40.106248 µs.
+
+The first observable register initialization value (0x011)
+appeared at 40.195084 µs, approximately 195.084 ns after
+reset assertion.
+
+This delayed response is consistent with the reset staging
+and the >>5 output delay in the RVMYTH processor.
+
+The sequence 0x011 → 0x000 → 0x001 → 0x003 → 0x006
+confirms successful reset and processor recovery.
 
 | RV_TO_DAC | Observation |
 |---|---|
